@@ -18,7 +18,9 @@ app.get("/", (req, res, next) => {
     
 } )
 
-app.listen(2500,() => {
+app.listen(80).on("listening",() => {
     console.log("server is running");
     
-}  )
+}  ).on("error", (error) => {
+	console.log(error)
+} )
